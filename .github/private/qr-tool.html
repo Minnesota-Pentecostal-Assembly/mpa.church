@@ -51,7 +51,7 @@
 .qp{position:sticky;top:96px}
 .qstage{aspect-ratio:1;border-radius:16px;padding:1.1rem;display:flex;align-items:center;justify-content:center;
   background:repeating-conic-gradient(#efe8db 0% 25%,#f8f3ea 0% 50%) 50% / 20px 20px;box-shadow:inset 0 0 0 1px rgba(7,24,43,.06)}
-.qstage svg{width:100%;height:100%;display:block}
+.qstage svg,.qstage img{width:100%;height:100%;display:block}
 .qstage .qempty{color:var(--muted);text-align:center;padding:2rem}
 .qinfo{margin:.8rem 0 0;font-size:.88rem;color:var(--muted);min-height:1.3em;font-variant-numeric:tabular-nums}
 .qbad{color:var(--crimson)}
@@ -410,24 +410,32 @@
     $('angleOut').textContent = $('angle').value + '°';
     $('marginOut').textContent = $('margin').value;
     var out = build();
-    if (!out) { $('stage').innerHTML = '<div class="qempty">Fill in what the code should open.</div>'; lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
-    if (out.error) { $('stage').innerHTML = '<div class="qempty qbad">' + out.error + '</div>'; lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
+    // Messages and the preview are added as text or as an <img>, never as HTML, so nothing typed into the page can run as code
+    function stageMsg(text, bad) { var d = document.createElement('div'); d.className = 'qempty' + (bad ? ' qbad' : ''); d.textContent = text; $('stage').replaceChildren(d); }
+    if (!out) { stageMsg('Fill in what the code should open.'); lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
+    if (out.error) { stageMsg(out.error, true); lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
     // Nothing changed (e.g. a text box losing focus fires "change"): leave the page alone, so buttons don't jump mid-click
-    if (out.svg === lastSvg && $('stage').querySelector('svg')) return;
-    lastSvg = out.svg; $('stage').innerHTML = out.svg; setDownloads(true);
+    if (out.svg === lastSvg && $('stage').querySelector('img')) return;
+    lastSvg = out.svg;
+    // The preview is shown as a picture (browsers never run code inside an <img>)
+    var pic = new Image(), old = $('stage').querySelector('img');
+    pic.alt = 'QR code preview'; pic.src = URL.createObjectURL(new Blob([out.svg], { type: 'image/svg+xml' }));
+    if (old) URL.revokeObjectURL(old.src);
+    $('stage').replaceChildren(pic); setDownloads(true);
     var eclPct = { L: 7, M: 15, Q: 25, H: 30 }[out.ecl];
-    var info = out.N + ' × ' + out.N + ' modules, error correction ' + out.ecl + ' (' + eclPct + '%)';
+    var info = out.N + ' \u00d7 ' + out.N + ' modules, error correction ' + out.ecl + ' (' + eclPct + '%)';
     var warn = '';
     if (out.ecl !== 'H' && out.cleared > 0) warn = 'Use error correction High (or Automatic) with a middle image.';
     else if (out.cleared * 100 > eclPct * 0.8) warn = 'The middle image covers ' + Math.round(out.cleared * 100) + '% of the code. Make it smaller.';
     else if (+$('logoSize').value > 33 && out.cleared > 0) warn = 'Large middle image: test-scan before printing.';
-    $('info').innerHTML = info + (warn ? '<br><span class="qbad">' + warn + '</span>' : '');
+    $('info').textContent = info;
+    if (warn) { var ws = document.createElement('span'); ws.className = 'qbad'; ws.textContent = warn; $('info').append(document.createElement('br'), ws); }
     // contrast against the background (dark dots on a light background scan best)
     var bg = transparent() ? '#FFFFFF' : $('bg').value, worst = Math.min(ratio($('c1').value, bg), S.fill === 'solid' ? 99 : ratio($('c2').value, bg));
-    var cmsg = worst < 2.5 ? '<span class="qbad">Low contrast (' + worst.toFixed(1) + ':1). Many phones will not scan this. Use darker dots or a lighter background.</span>'
-      : worst < 4 ? 'Contrast ' + worst.toFixed(1) + ':1. It should scan, but test it.' : 'Contrast ' + worst.toFixed(1) + ':1. Good.';
-    if (lum($('c1').value) > lum(bg) + 0.2) cmsg += ' Light dots on a dark background: some older scanners struggle.';
-    $('contrast').innerHTML = cmsg;
+    var cm = $('contrast'); cm.textContent = '';
+    if (worst < 2.5) { var cs = document.createElement('span'); cs.className = 'qbad'; cs.textContent = 'Low contrast (' + worst.toFixed(1) + ':1). Many phones will not scan this. Use darker dots or a lighter background.'; cm.append(cs); }
+    else cm.append(worst < 4 ? 'Contrast ' + worst.toFixed(1) + ':1. It should scan, but test it.' : 'Contrast ' + worst.toFixed(1) + ':1. Good.');
+    if (lum($('c1').value) > lum(bg) + 0.2) cm.append(' Light dots on a dark background: some older scanners struggle.');
     scanCheck();
   }
 
@@ -793,10 +801,11 @@
       btns.appendChild(button('Copy', false, function (b) { copyText(d.url, b); }));
       btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'link', fields: { link: d.url } }); }));
       card.appendChild(btns);
-      var w = el('div', 'qwarn'); w.innerHTML = ICON_WARN; w.appendChild(el('span', '', d.host === 'mpa.church'
-        ? 'This goes to our own website, mpa.church.'
-        : 'Check the address before opening. A QR code can lead anywhere, not only mpa.church.')); card.appendChild(w);
-      if (d.host === 'mpa.church') { w.className = 'qwarn'; w.style.cssText = 'color:#1D6B43;background:#E6F4EC'; w.innerHTML = ICON_OK; w.appendChild(el('span', '', 'This goes to our own website, mpa.church.')); }
+      var ours = d.host === 'mpa.church', w = el('div', 'qwarn');
+      if (ours) w.style.cssText = 'color:#1D6B43;background:#E6F4EC';
+      w.innerHTML = ours ? ICON_OK : ICON_WARN;   // fixed icons written in this file, not page text
+      w.appendChild(el('span', '', ours ? 'This goes to our own website, mpa.church.' : 'Check the address before opening. A QR code can lead anywhere, not only mpa.church.'));
+      card.appendChild(w);
     } else if (d.type === 'wifi') {
       card = resultCard('ok', 'Found Wi-Fi details');
       var secName = { WPA: 'WPA / WPA2 / WPA3', WEP: 'WEP', nopass: 'No password' }[d.sec];
