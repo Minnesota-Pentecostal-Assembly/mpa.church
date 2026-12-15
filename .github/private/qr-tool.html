@@ -101,9 +101,63 @@
   .qp{position:static;max-width:460px;width:100%;margin:0 auto}
 }
 @media (max-width:560px){ .qdl{grid-template-columns:1fr} .qdl select{width:100%} }
+/* ---- Tabs: Make a code / Read a code ---- */
+.qtabs{display:inline-flex;gap:.35rem;padding:.35rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);margin:0 0 1.6rem}
+.qtabs button{display:inline-flex;align-items:center;gap:.5rem;border:0;background:none;border-radius:999px;padding:.7rem 1.25rem;min-height:44px;font:600 .98rem var(--sans);color:var(--ink);cursor:pointer;transition:background-color .15s,color .15s,transform .15s}
+.qtabs button:active{transform:scale(.97)}
+.qtabs button svg{width:18px;height:18px;flex:none}
+.qtabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.qtabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qr-tool[hidden],.qread[hidden]{display:none!important}
+/* ---- Reader ---- */
+.qread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.6rem;align-items:start}
+.qread .card{gap:0}
+.qread .card:hover{transform:none;box-shadow:none}
+.qread h2{font-size:1.25rem;margin:0 0 .2rem}
+.qread .hint{margin:.4rem 0 0;font-size:.88rem;color:var(--muted)}
+.qdrop{margin-top:1rem;border:2px dashed #cfc5b3;border-radius:16px;background:repeating-conic-gradient(#f3ede2 0% 25%,#f9f5ee 0% 50%) 50%/20px 20px;
+  min-height:260px;display:grid;place-items:center;text-align:center;padding:1.4rem;cursor:pointer;transition:border-color .15s,background-color .15s}
+.qdrop:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.qdrop.over{border-color:var(--blue);background:#E8F1F8}
+.qdrop.has{padding:.8rem;min-height:0;cursor:default}
+.qdrop .big{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;margin:0 auto .8rem;box-shadow:0 0 0 1px var(--line)}
+.qdrop .big svg{width:28px;height:28px;color:var(--ink)}
+.qdrop b{display:block;font-family:var(--display);font-size:1.15rem;color:var(--ink)}
+.qdrop p{margin:.3rem 0 0;color:var(--muted);font-size:.92rem}
+.qdrop canvas{display:block;max-width:100%;max-height:340px;height:auto;margin:0 auto;border-radius:10px}
+.qbtns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.qbtns .btn{justify-content:center}
+.qbtns .btn:active{transform:scale(.97)}
+.qread .btn-outline{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.qtype{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.85rem;color:#1D6B43;background:#E6F4EC;border-radius:999px;padding:.35rem .8rem;margin:.6rem 0 0}
+.qtype.bad{color:var(--crimson);background:#FBE7E9}
+.qtype.busy{color:var(--muted);background:rgba(7,24,43,.05)}
+.qtype svg{width:15px;height:15px;flex:none}
+.qval{margin-top:1rem;padding:1rem 1.1rem;border-radius:14px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);font-size:1.05rem;overflow-wrap:anywhere;color:var(--ink);white-space:pre-wrap}
+.qval .dom{display:block;font-family:var(--display);font-weight:600;font-size:1.35rem;margin-bottom:.25rem;overflow-wrap:anywhere;white-space:normal}
+.qval .sub{display:block;color:var(--muted);font-size:.95rem;white-space:normal}
+.qrows{margin:1rem 0 0;border-top:1px solid var(--line)}
+.qrows>div{display:grid;grid-template-columns:8.5rem 1fr auto;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.qrows dt{color:var(--muted);font-size:.92rem}
+.qrows dd{margin:0;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.qcp{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .8rem;font:600 .82rem var(--sans);color:var(--ink);cursor:pointer;min-height:36px;min-width:4.4rem;transition:transform .15s}
+.qcp:active{transform:scale(.95)}
+.qcp.done,.btn.done{background:#E6F4EC;border-color:#BFE3CD;color:#1D6B43}
+.qwarn{margin-top:.9rem;display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem;color:#8A4A00;background:#FFF1DF;border-radius:12px;padding:.7rem .9rem}
+.qwarn svg{flex:none;width:18px;height:18px;margin-top:.1rem}
+.qempty-r{min-height:260px;display:grid;place-items:center;text-align:center;color:var(--muted);margin-top:1rem;border-radius:16px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);padding:1.5rem}
+.qtips{margin-top:1rem;border-radius:14px;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line);padding:1rem 1.1rem;color:var(--muted)}
+.qtips b{color:var(--ink)}
+.qtips ul{margin:.5rem 0 0;padding-left:1.2rem;line-height:1.7}
+@media (max-width:900px){.qread{grid-template-columns:1fr}.qtabs{display:flex}.qtabs button{flex:1;justify-content:center;padding:.7rem .6rem}
+  .qrows>div{grid-template-columns:1fr auto}.qrows dt{grid-column:1/-1;margin-bottom:-.5rem}}
 </style>
 
-<div class="qr-tool">
+<div class="qtabs" role="tablist" aria-label="QR tools">
+  <button type="button" role="tab" id="tab-make" aria-controls="qmake" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M20 20h.01M17 17v4"/></svg>Make a code</button>
+  <button type="button" role="tab" id="tab-read" aria-controls="qread" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>Read a code</button>
+</div>
+<div class="qr-tool" id="qmake" role="tabpanel" aria-labelledby="tab-make">
   <div class="qpick" id="qpick" hidden>
     <div class="qsv" id="qsv" tabindex="0" role="slider" aria-label="Shade: drag left/right for colour strength, up/down for brightness" aria-valuetext=""><span></span></div>
     <input type="range" class="qhue" id="qhue" min="0" max="359" value="0" aria-label="Hue">
@@ -187,6 +241,23 @@
     </section>
   </div>
 </div>
+<div class="qread" id="qread" role="tabpanel" aria-labelledby="tab-read" hidden>
+  <section class="card">
+    <h2>Add a QR code picture</h2>
+    <div class="qdrop" id="rdrop" tabindex="0" role="button" aria-label="Choose or drop a picture of a QR code">
+      <div id="rdropEmpty"><span class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><b>Drop a picture here</b><p>A photo, screenshot or downloaded QR code</p></div>
+      <canvas id="rcanvas" hidden></canvas>
+    </div>
+    <input type="file" id="rfile" accept="image/*" hidden>
+    <div class="qbtns"><button class="btn btn-dark" type="button" id="rchoose">Choose a picture</button><button class="btn btn-outline" type="button" id="rpaste">Paste</button></div>
+    <p class="hint" id="rhint">Drop a picture or screenshot, or press Ctrl+V to paste. On a phone, Choose a picture also lets you take a photo. Pictures stay on this device.</p>
+  </section>
+  <section class="card" id="rresult" aria-live="polite">
+    <h2>What's in it</h2>
+    <div class="qempty-r">The contents of the code will show here.</div>
+  </section>
+</div>
+
 
 <script>
 /* qrcode-generator 1.5.2, Copyright (c) 2009 Kazuhiko Arase, MIT licence */
@@ -341,6 +412,8 @@
     var out = build();
     if (!out) { $('stage').innerHTML = '<div class="qempty">Fill in what the code should open.</div>'; lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
     if (out.error) { $('stage').innerHTML = '<div class="qempty qbad">' + out.error + '</div>'; lastSvg = ''; $('info').textContent = ''; setDownloads(false); scanCheck(); return; }
+    // Nothing changed (e.g. a text box losing focus fires "change"): leave the page alone, so buttons don't jump mid-click
+    if (out.svg === lastSvg && $('stage').querySelector('svg')) return;
     lastSvg = out.svg; $('stage').innerHTML = out.svg; setDownloads(true);
     var eclPct = { L: 7, M: 15, Q: 25, H: 30 }[out.ecl];
     var info = out.N + ' × ' + out.N + ' modules, error correction ' + out.ecl + ' (' + eclPct + '%)';
@@ -608,5 +681,266 @@
   });
   try { if (sessionStorage.getItem('mpa-qr-top')) { sessionStorage.removeItem('mpa-qr-top'); window.scrollTo(0, 0); } } catch (e) {}
   syncHex(); render();
+  // =====================================================================
+  // Read a code: decode a QR code from a picture (dropped, chosen, pasted)
+  // Uses the browser's own barcode reader where there is one (Chrome on Android/Mac), otherwise jsQR.
+  // Everything happens on this device; the picture is never uploaded.
+  // =====================================================================
+  var R = { last: null };
+  var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var ICON_WARN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+
+  // ---- tabs ----
+  function showTab(which) {
+    var read = which === 'read';
+    $('qmake').hidden = read; $('qread').hidden = !read;
+    $('tab-make').setAttribute('aria-selected', read ? 'false' : 'true'); $('tab-read').setAttribute('aria-selected', read ? 'true' : 'false');
+    $('tab-make').tabIndex = read ? -1 : 0; $('tab-read').tabIndex = read ? 0 : -1;
+    if (read && typeof pickClose === 'function') pickClose();
+  }
+  $('tab-make').addEventListener('click', function () { showTab('make'); });
+  $('tab-read').addEventListener('click', function () { showTab('read'); });
+  each([$('tab-make'), $('tab-read')], function (t) {
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); var other = t.id === 'tab-make' ? $('tab-read') : $('tab-make'); other.click(); other.focus();
+    });
+  });
+
+  // ---- small DOM helpers (text is always set with textContent, never as HTML) ----
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function copyText(text, btn) {
+    function ok() { var old = btn.textContent; btn.classList.add('done'); btn.textContent = 'Copied'; setTimeout(function () { btn.classList.remove('done'); btn.textContent = old; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
+    function fallback() { var t = el('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} t.remove(); }
+  }
+  function button(label, primary, fn) { var b = el('button', 'btn ' + (primary ? 'btn-dark' : 'btn-outline'), label); b.type = 'button'; b.addEventListener('click', function () { fn(b); }); return b; }
+  function rows(list) {
+    var dl = el('dl', 'qrows');
+    list.forEach(function (r) {
+      if (!r[1]) return;
+      var row = el('div'); row.appendChild(el('dt', '', r[0])); row.appendChild(el('dd', '', r[1]));
+      if (r[2] !== false) { var c = el('button', 'qcp', 'Copy'); c.type = 'button'; c.addEventListener('click', function () { copyText(r[1], c); }); row.appendChild(c); } else row.appendChild(el('span'));
+      dl.appendChild(row);
+    });
+    return dl;
+  }
+  function resultCard(kind, label) {
+    var card = $('rresult'); card.innerHTML = ''; card.appendChild(el('h2', '', "What's in it"));
+    var t = el('span', 'qtype' + (kind === 'bad' ? ' bad' : kind === 'busy' ? ' busy' : '')); t.innerHTML = kind === 'bad' ? ICON_WARN : kind === 'busy' ? '' : ICON_OK; t.appendChild(document.createTextNode(label));
+    card.appendChild(t); return card;
+  }
+
+  // ---- understanding what the code holds ----
+  function unesc(s) { return s.replace(/\\(.)/g, '$1'); }
+  function fields(body) {   // split "K:v;K:v;" with backslash escapes
+    var out = {}, parts = body.match(/(?:\\.|[^;])+/g) || [];
+    parts.forEach(function (p) { var i = p.search(/:/); if (i > 0) { var k = p.slice(0, i).toUpperCase(), v = unesc(p.slice(i + 1)); if (out[k] == null) out[k] = v; else out[k] += '\n' + v; } });
+    return out;
+  }
+  function parse(text) {
+    var t = text.trim();
+    if (/^WIFI:/i.test(t)) {
+      var f = fields(t.slice(5)), sec = (f.T || '').toUpperCase();
+      return { type: 'wifi', ssid: f.S || '', pass: f.P || '', sec: sec === 'WEP' ? 'WEP' : (sec === 'NOPASS' || (!sec && !f.P)) ? 'nopass' : 'WPA', hidden: /^true$/i.test(f.H || '') };
+    }
+    if (/^mailto:/i.test(t)) {
+      var m = t.slice(7), q = m.indexOf('?'), addr = decodeURIComponent(q < 0 ? m : m.slice(0, q)), params = {};
+      if (q >= 0) m.slice(q + 1).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { params[kv.slice(0, i).toLowerCase()] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} } });
+      return { type: 'email', to: addr, subject: params.subject || '', body: params.body || '' };
+    }
+    if (/^MATMSG:/i.test(t)) { var g = fields(t.slice(7)); return { type: 'email', to: g.TO || '', subject: g.SUB || '', body: g.BODY || '' }; }
+    if (/^tel:/i.test(t)) return { type: 'phone', number: t.slice(4).trim() };
+    if (/^BEGIN:VCARD/i.test(t)) {
+      var lines = t.replace(/\r?\n[ \t]/g, '').split(/\r?\n/), c = { type: 'contact', name: '', tel: [], email: [], org: '', title: '', url: '', adr: '' };
+      lines.forEach(function (ln) {
+        var i = ln.indexOf(':'); if (i < 0) return;
+        var key = ln.slice(0, i).split(';')[0].toUpperCase(), v = ln.slice(i + 1).replace(/\\n/gi, ' ').replace(/\\([,;\\])/g, '$1').trim();
+        if (key === 'FN') c.name = v;
+        else if (key === 'N' && !c.name) c.name = v.split(';').slice(0, 2).reverse().join(' ').trim();
+        else if (key === 'TEL') c.tel.push(v.replace(/^tel:/i, ''));
+        else if (key === 'EMAIL') c.email.push(v);
+        else if (key === 'ORG') c.org = v.replace(/;/g, ', ').replace(/(, )+$/, '');
+        else if (key === 'TITLE') c.title = v;
+        else if (key === 'URL') c.url = v;
+        else if (key === 'ADR') c.adr = v.split(';').filter(Boolean).join(', ');
+      });
+      return c;
+    }
+    if (/^MECARD:/i.test(t)) {
+      var h = fields(t.slice(7));
+      return { type: 'contact', name: (h.N || '').split(',').reverse().join(' ').trim(), tel: h.TEL ? h.TEL.split('\n') : [], email: h.EMAIL ? h.EMAIL.split('\n') : [], org: h.ORG || '', title: '', url: h.URL || '', adr: h.ADR || '' };
+    }
+    if (/^https?:\/\/\S+$/i.test(t)) { try { var u = new URL(t); return { type: 'link', url: t, host: u.hostname.replace(/^www\./, '') }; } catch (e) {} }
+    return { type: 'text', text: text };
+  }
+
+  // ---- show the result ----
+  function editInMaker(set) {
+    showTab('make');
+    $('ctype').querySelector('[data-v="' + set.ctype + '"]').click();
+    Object.keys(set.fields).forEach(function (id) { $(id).value = set.fields[id]; });
+    render();
+    window.scrollTo({ top: $('qr-app').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  }
+  function showResult(text) {
+    var d = parse(text), card, btns = el('div', 'qbtns');
+    R.last = d;
+    if (d.type === 'link') {
+      card = resultCard('ok', 'Found a link');
+      var v = el('div', 'qval'); v.appendChild(el('span', 'dom', d.host)); v.appendChild(document.createTextNode(d.url)); card.appendChild(v);
+      var a = el('a', 'btn btn-dark', 'Open link'); a.href = d.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; btns.appendChild(a);
+      btns.appendChild(button('Copy', false, function (b) { copyText(d.url, b); }));
+      btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'link', fields: { link: d.url } }); }));
+      card.appendChild(btns);
+      var w = el('div', 'qwarn'); w.innerHTML = ICON_WARN; w.appendChild(el('span', '', d.host === 'mpa.church'
+        ? 'This goes to our own website, mpa.church.'
+        : 'Check the address before opening. A QR code can lead anywhere, not only mpa.church.')); card.appendChild(w);
+      if (d.host === 'mpa.church') { w.className = 'qwarn'; w.style.cssText = 'color:#1D6B43;background:#E6F4EC'; w.innerHTML = ICON_OK; w.appendChild(el('span', '', 'This goes to our own website, mpa.church.')); }
+    } else if (d.type === 'wifi') {
+      card = resultCard('ok', 'Found Wi-Fi details');
+      var secName = { WPA: 'WPA / WPA2 / WPA3', WEP: 'WEP', nopass: 'No password' }[d.sec];
+      card.appendChild(rows([['Network', d.ssid], ['Password', d.sec === 'nopass' ? '' : d.pass], ['Security', secName, false], ['Hidden network', d.hidden ? 'Yes' : '', false]]));
+      btns.appendChild(button('Copy everything', false, function (b) { copyText('Network: ' + d.ssid + (d.sec !== 'nopass' ? '\nPassword: ' + d.pass : '') + '\nSecurity: ' + secName, b); }));
+      btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'wifi', fields: { ssid: d.ssid, wpw: d.pass, wsec: d.sec } }); }));
+      card.appendChild(btns);
+    } else if (d.type === 'email') {
+      card = resultCard('ok', 'Found an email address');
+      card.appendChild(rows([['To', d.to], ['Subject', d.subject], ['Message', d.body]]));
+      var mail = el('a', 'btn btn-dark', 'Write email'); mail.href = 'mailto:' + encodeURIComponent(d.to).replace(/%40/g, '@') + (d.subject ? '?subject=' + encodeURIComponent(d.subject) : ''); btns.appendChild(mail);
+      btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'email', fields: { email: d.to, subject: d.subject } }); }));
+      card.appendChild(btns);
+    } else if (d.type === 'phone') {
+      card = resultCard('ok', 'Found a phone number');
+      var pv = el('div', 'qval'); pv.appendChild(el('span', 'dom', d.number)); pv.appendChild(el('span', 'sub', 'Tap Call on a phone to dial it.')); card.appendChild(pv);
+      var call = el('a', 'btn btn-dark', 'Call'); call.href = 'tel:' + d.number.replace(/[^\d+]/g, ''); btns.appendChild(call);
+      btns.appendChild(button('Copy', false, function (b) { copyText(d.number, b); }));
+      btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'phone', fields: { phone: d.number } }); }));
+      card.appendChild(btns);
+    } else if (d.type === 'contact') {
+      card = resultCard('ok', 'Found a contact card');
+      var list = [['Name', d.name]];
+      d.tel.forEach(function (x, i) { list.push([i ? 'Phone ' + (i + 1) : 'Phone', x]); });
+      d.email.forEach(function (x, i) { list.push([i ? 'Email ' + (i + 1) : 'Email', x]); });
+      list.push(['Organisation', d.org], ['Job title', d.title], ['Website', d.url], ['Address', d.adr]);
+      card.appendChild(rows(list));
+      btns.appendChild(button('Copy everything', false, function (b) { copyText(list.filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n'), b); }));
+      card.appendChild(btns);
+      card.appendChild(el('p', 'hint', 'The maker cannot create contact cards, so there is no Edit in maker for these.'));
+    } else {
+      card = resultCard('ok', 'Found text');
+      card.appendChild(el('div', 'qval', d.text));
+      btns.appendChild(button('Copy', false, function (b) { copyText(d.text, b); }));
+      btns.appendChild(button('Edit in maker', false, function () { editInMaker({ ctype: 'text', fields: { text: d.text } }); }));
+      card.appendChild(btns);
+    }
+  }
+  function showNotFound(why) {
+    var card = resultCard('bad', why || 'No QR code found');
+    var tips = el('div', 'qtips'); tips.appendChild(el('b', '', 'Try this:'));
+    var ul = el('ul');
+    ['Crop the picture so the code fills most of it.', 'Use a sharper photo, taken straight on with good light.', 'Make sure the whole code, including its corners, is in the picture.']
+      .forEach(function (s) { ul.appendChild(el('li', '', s)); });
+    tips.appendChild(ul); card.appendChild(tips);
+    var b = el('div', 'qbtns'); b.appendChild(button('Choose another picture', true, function () { $('rfile').click(); })); card.appendChild(b);
+  }
+
+  // ---- decoding ----
+  function loadReader(ok, fail) {
+    if (window.jsQR) return ok();
+    var sc = document.createElement('script'); sc.src = 'assets/vendor/jsqr.min.js';
+    sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc);
+  }
+  function scaled(src, w, h, max, blur) {
+    var s = Math.min(1, max / Math.max(w, h)), cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(w * s)); cv.height = Math.max(1, Math.round(h * s));
+    var g = cv.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    if (blur) g.filter = 'blur(' + blur + 'px)';   // softening merges dot- and diamond-style codes back into solid squares
+    g.drawImage(src, 0, 0, cv.width, cv.height); g.filter = 'none';
+    return { cv: cv, g: g, s: s };
+  }
+  function withJsQR(src, w, h) {
+    // Several tries, cheapest first: big photos read better smaller, styled codes read better softened.
+    var tries = [[1000, 0], [640, 0], [420, 0], [300, 0], [420, 1], [300, 1], [420, 2], [640, 2], [420, 3], [640, 4]], i, sc, r, k, L, seen = {};
+    if (Math.max(w, h) < 300) tries.unshift([Math.max(w, h) * 3, 0]);   // tiny pictures: enlarge first
+    for (i = 0; i < tries.length; i++) {
+      var size = tries[i][0], key = Math.min(size, Math.max(w, h) * (size > Math.max(w, h) ? 3 : 1)) + '/' + tries[i][1];
+      if (seen[key]) continue; seen[key] = 1;
+      sc = size > Math.max(w, h) ? (function () { var c = scaled(src, w * (size / Math.max(w, h)), h * (size / Math.max(w, h)), size, 0); c.g.imageSmoothingEnabled = false; c.g.drawImage(src, 0, 0, c.cv.width, c.cv.height); c.s = c.cv.width / w; return c; })()
+        : scaled(src, w, h, size, tries[i][1]);
+      r = window.jsQR(sc.g.getImageData(0, 0, sc.cv.width, sc.cv.height).data, sc.cv.width, sc.cv.height, { inversionAttempts: 'attemptBoth' });
+      if (r && r.data) { k = 1 / sc.s; L = r.location; return { text: r.data, corners: [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner].map(function (p) { return { x: p.x * k, y: p.y * k }; }) }; }
+    }
+    return null;
+  }
+  function decode(src, w, h, done) {
+    function fallback() { loadReader(function () { done(withJsQR(src, w, h)); }, function () { done(null, 'The reader could not load. Check your connection and try again.'); }); }
+    if ('BarcodeDetector' in window) {
+      try {
+        new window.BarcodeDetector({ formats: ['qr_code'] }).detect(src).then(function (list) {
+          var hit = list && list.filter(function (x) { return x.rawValue; })[0];
+          if (hit) done({ text: hit.rawValue, corners: hit.cornerPoints }); else fallback();
+        }, fallback);
+        return;
+      } catch (e) { /* not supported for this image: use jsQR */ }
+    }
+    fallback();
+  }
+  function preview(src, w, h, corners) {
+    var cv = $('rcanvas'), max = 900, s = Math.min(1, max / Math.max(w, h));
+    cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+    var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(src, 0, 0, cv.width, cv.height);
+    if (corners && corners.length === 4) {
+      g.lineJoin = 'round'; g.beginPath();
+      corners.forEach(function (p, i) { g[i ? 'lineTo' : 'moveTo'](p.x * s, p.y * s); }); g.closePath();
+      g.lineWidth = Math.max(4, cv.width / 90); g.strokeStyle = 'rgba(29,143,85,.35)'; g.stroke();
+      g.lineWidth = Math.max(2, cv.width / 200); g.strokeStyle = '#1D8F55'; g.stroke();
+    }
+    $('rdropEmpty').hidden = true; cv.hidden = false; $('rdrop').classList.add('has');
+  }
+  function readFile(file) {
+    if (!file) return;
+    if (file.type && !/^image\//.test(file.type)) { showNotFound('That file is not a picture'); return; }
+    resultCard('busy', 'Reading the code…');
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var w = img.naturalWidth, h = img.naturalHeight;
+      preview(img, w, h, null);
+      decode(img, w, h, function (res, err) {
+        URL.revokeObjectURL(url);
+        if (res && res.text != null) { preview(img, w, h, res.corners); showResult(res.text); }
+        else showNotFound(err ? 'Could not read the picture' : 'No QR code found');
+        if (err) { var p = el('p', 'hint', err); $('rresult').appendChild(p); }
+      });
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); showNotFound('This picture could not be opened'); };
+    img.src = url;
+  }
+
+  // ---- ways to add a picture ----
+  $('rchoose').addEventListener('click', function () { $('rfile').click(); });
+  $('rfile').addEventListener('change', function () { readFile(this.files && this.files[0]); this.value = ''; });
+  $('rdrop').addEventListener('click', function () { if (!$('rdrop').classList.contains('has')) $('rfile').click(); });
+  $('rdrop').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('rfile').click(); } });
+  ['dragenter', 'dragover'].forEach(function (ev) { $('qread').addEventListener(ev, function (e) { e.preventDefault(); $('rdrop').classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { $('qread').addEventListener(ev, function (e) { if (ev === 'dragleave' && $('qread').contains(e.relatedTarget)) return; $('rdrop').classList.remove('over'); }); });
+  $('qread').addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) readFile(f); });
+  document.addEventListener('paste', function (e) {
+    if ($('qread').hidden) return;   // only on the Read tab
+    var items = (e.clipboardData && e.clipboardData.items) || [], i;
+    for (i = 0; i < items.length; i++) if (items[i].kind === 'file' && /^image\//.test(items[i].type)) { e.preventDefault(); readFile(items[i].getAsFile()); return; }
+    if (!/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName || '')) showNotFound('That was text, not a picture');
+  });
+  $('rpaste').addEventListener('click', function () {
+    if (!navigator.clipboard || !navigator.clipboard.read) { $('rhint').textContent = 'This browser cannot paste with a button. Press Ctrl+V (Cmd+V on a Mac), or on a phone save the picture and use Choose a picture.'; return; }
+    navigator.clipboard.read().then(function (items) {
+      for (var i = 0; i < items.length; i++) {
+        var t = items[i].types.filter(function (x) { return /^image\//.test(x); })[0];
+        if (t) return items[i].getType(t).then(function (blob) { readFile(new File([blob], 'pasted', { type: t })); });
+      }
+      showNotFound('There is no picture to paste');
+    }, function () { $('rhint').textContent = 'Pasting was blocked. Press Ctrl+V (Cmd+V on a Mac) instead, or allow clipboard access when asked.'; });
+  });
+
 })();
 </script>
